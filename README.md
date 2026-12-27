@@ -207,6 +207,20 @@ Content is shown in the first of these that is set:
 3. the user's locale saved on the server;
 4. the device language.
 
+### Connected Analytics Tools
+
+When you connect an analytics tool to Setgreet in the dashboard, flow events can be matched to the same user there. Setgreet uses the tool's id only while that integration is turned on.
+
+PostHog's React Native SDK keeps its id in JavaScript, so pass it on every launch, and again after you call PostHog's `identify` or `reset`:
+
+```typescript
+import { setIntegrationIdentifier } from '@setgreet/react-native-sdk';
+
+setIntegrationIdentifier('posthogDistinctId', posthog.getDistinctId());
+```
+
+Pass `null` to clear it. `resetUser()` clears it too, so set the new id after that call.
+
 ### Anonymous ID
 
 The SDK automatically generates an anonymous ID on initialization, which persists across app launches. When `identifyUser` is called, the anonymous identity is merged with the identified user. A new anonymous ID is generated when `resetUser()` is called.

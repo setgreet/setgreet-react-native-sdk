@@ -1,5 +1,6 @@
 package com.setgreet.reactnative
 
+import com.setgreet.SetgreetIntegrationIdentifier
 import com.setgreet.model.Operation
 import com.setgreet.purchases.SetgreetPurchaseProvider
 import com.setgreet.purchases.SetgreetPurchaseSource
@@ -38,6 +39,10 @@ class RNSetgreetSdkCallsTest {
 
     override fun setLocale(locale: String?) {
       calls += "setLocale($locale, initialized=$initialized)"
+    }
+
+    override fun setIntegrationIdentifier(identifier: SetgreetIntegrationIdentifier, id: String?) {
+      calls += "setIntegrationIdentifier($identifier, $id)"
     }
 
     override fun trackEvent(eventName: String, properties: Map<String, Any>?) {
@@ -147,6 +152,26 @@ class RNSetgreetSdkCallsTest {
         "setLocale(null, initialized=false)",
         "trackEvent(app_opened, initialized=false)",
         "initialize(app-key)"
+      ),
+      sdk.calls
+    )
+  }
+
+  @Test
+  fun `an integration id set after resetUser reaches the SDK after it`() {
+    sdkCalls.resetUser()
+    sdkCalls.setIntegrationIdentifier("posthogDistinctId", "ph-1")
+    sdkCalls.setIntegrationIdentifier("firebaseAppInstanceId", null)
+    sdkCalls.setIntegrationIdentifier("somethingElse", "x")
+
+    assertEquals("nothing runs before the main thread does", emptyList<String>(), sdk.calls)
+    mainThread.runPosted()
+
+    assertEquals(
+      listOf(
+        "resetUser(initialized=false, provider=null)",
+        "setIntegrationIdentifier(POSTHOG_DISTINCT_ID, ph-1)",
+        "setIntegrationIdentifier(FIREBASE_APP_INSTANCE_ID, null)"
       ),
       sdk.calls
     )

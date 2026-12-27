@@ -1,5 +1,6 @@
 package com.setgreet.reactnative
 
+import com.setgreet.SetgreetIntegrationIdentifier
 import com.setgreet.model.Operation
 import com.setgreet.purchases.SetgreetPurchaseProvider
 import com.setgreet.purchases.SetgreetPurchaseSource
@@ -16,6 +17,7 @@ internal interface RNSetgreetNativeSdk {
   )
   fun resetUser()
   fun setLocale(locale: String?)
+  fun setIntegrationIdentifier(identifier: SetgreetIntegrationIdentifier, id: String?)
   fun trackEvent(eventName: String, properties: Map<String, Any>?)
   fun trackScreen(screenName: String, properties: Map<String, Any>?)
   fun showFlow(flowId: String)
@@ -39,6 +41,9 @@ internal interface RNSetgreetNativeSdk {
  * `setLocale` stays inline too: the SDK's override is synchronized, needs no
  * initialized SDK (before `initialize` it is held and saved when `initialize`
  * runs), and a request posted after it carries the new locale.
+ *
+ * `setIntegrationIdentifier` needs no initialized SDK either, but is posted: a
+ * `resetUser` clears the PostHog id, and must not clear the one set after it.
  */
 internal class RNSetgreetSdkCalls(
   private val sdk: RNSetgreetNativeSdk,
@@ -57,6 +62,16 @@ internal class RNSetgreetSdkCalls(
   fun resetUser() = onMainThread { sdk.resetUser() }
 
   fun setLocale(locale: String?) = sdk.setLocale(locale)
+
+  /** [identifier]: the name the JS side uses. An unknown one is ignored. */
+  fun setIntegrationIdentifier(identifier: String, id: String?) {
+    val native = when (identifier) {
+      "firebaseAppInstanceId" -> SetgreetIntegrationIdentifier.FIREBASE_APP_INSTANCE_ID
+      "posthogDistinctId" -> SetgreetIntegrationIdentifier.POSTHOG_DISTINCT_ID
+      else -> return
+    }
+    onMainThread { sdk.setIntegrationIdentifier(native, id) }
+  }
 
   fun trackEvent(eventName: String, properties: Map<String, Any>?) =
     onMainThread { sdk.trackEvent(eventName, properties) }

@@ -86,6 +86,11 @@ RCT_EXPORT_METHOD(setLocale:(NSString *)locale)
   [_impl setLocale:locale];
 }
 
+RCT_EXPORT_METHOD(setIntegrationIdentifier:(NSString *)identifier value:(NSString *)value)
+{
+  [_impl setIntegrationIdentifier:identifier value:value];
+}
+
 RCT_EXPORT_METHOD(trackEvent:(NSString *)eventName properties:(NSDictionary *)properties)
 {
   [_impl trackEvent:eventName properties:properties];

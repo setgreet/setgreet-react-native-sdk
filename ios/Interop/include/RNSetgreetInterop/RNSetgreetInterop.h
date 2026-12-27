@@ -26,6 +26,7 @@ typedef void (^RNSetgreetEventEmitter)(NSString *name, NSDictionary<NSString *, 
             userHash:(nullable NSString *)userHash;
 - (void)resetUser;
 - (void)setLocale:(nullable NSString *)locale;
+- (void)setIntegrationIdentifier:(NSString *)identifier value:(nullable NSString *)value;
 - (void)trackEvent:(NSString *)eventName properties:(nullable NSDictionary *)properties;
 - (void)trackScreen:(NSString *)screenName properties:(nullable NSDictionary *)properties;
 - (void)showFlow:(NSString *)flowId;

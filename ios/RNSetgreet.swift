@@ -466,6 +466,21 @@ public final class RNSetgreetImpl: NSObject, RNSetgreetPurchaseRequestSending, R
     Setgreet.shared.setLocale(locale)
   }
 
+  /// On the main queue, behind a `resetUser` called before it: the reset
+  /// clears the PostHog id, and must not clear the one set after it.
+  @objc(setIntegrationIdentifier:value:)
+  public func setIntegrationIdentifier(_ identifier: String, value: String?) {
+    let native: SetgreetIntegrationIdentifier
+    switch identifier {
+    case "firebaseAppInstanceId": native = .firebaseAppInstanceId
+    case "posthogDistinctId": native = .posthogDistinctId
+    default: return
+    }
+    DispatchQueue.main.async {
+      Setgreet.shared.setIntegrationIdentifier(native, value)
+    }
+  }
+
   @objc(trackEvent:properties:)
   public func trackEvent(_ eventName: String, properties: [AnyHashable: Any]?) {
     let eventProperties = properties as? [String: Any]

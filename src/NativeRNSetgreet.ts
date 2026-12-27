@@ -24,6 +24,10 @@ export interface Spec extends TurboModule {
   // Locale override, saved on the device. `null` or empty clears it.
   setLocale(locale: string | null): void;
 
+  // Id another analytics tool gave this device or person. `identifier`:
+  // `firebaseAppInstanceId` or `posthogDistinctId`. `null` clears it.
+  setIntegrationIdentifier(identifier: string, value: string | null): void;
+
   // Tracking
   trackEvent(
     eventName: string,
