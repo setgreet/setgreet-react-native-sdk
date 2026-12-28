@@ -209,7 +209,9 @@ Content is shown in the first of these that is set:
 
 ### Connected Analytics Tools
 
-When you connect an analytics tool to Setgreet in the dashboard, flow events can be matched to the same user there. Setgreet uses the tool's id only while that integration is turned on.
+When you connect an analytics tool to Setgreet in the dashboard, flow events can be matched to the same user there. Setgreet uses the tool's id only while that integration is turned on. You may need to list this in your app's store privacy details.
+
+For Google Analytics (Firebase) there is nothing to add when your app uses native Firebase Analytics, for example with `@react-native-firebase/analytics`: the id is read for you. Events without a Firebase id are not sent to Google Analytics.
 
 PostHog's React Native SDK keeps its id in JavaScript, so pass it on every launch, and again after you call PostHog's `identify` or `reset`:
 
@@ -219,7 +221,7 @@ import { setIntegrationIdentifier } from '@setgreet/react-native-sdk';
 setIntegrationIdentifier('posthogDistinctId', posthog.getDistinctId());
 ```
 
-Pass `null` to clear it. `resetUser()` clears it too, so set the new id after that call.
+Pass `null` to clear it. `resetUser()` clears the PostHog id too, so set the new id after that call.
 
 ### Anonymous ID
 
