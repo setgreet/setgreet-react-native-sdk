@@ -9,6 +9,7 @@ import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.ReadableMapKeySetIterator
 import com.facebook.react.bridge.ReadableType
 import com.setgreet.Setgreet
+import com.setgreet.SetgreetIntegrationIdentifier
 import com.setgreet.listener.DismissReason
 import com.setgreet.listener.SetgreetFlowEvent
 import com.setgreet.model.Operation
@@ -62,6 +63,10 @@ class RNSetgreetModule(reactContext: ReactApplicationContext) :
 
     override fun setLocale(locale: String?) {
       Setgreet.setLocale(locale)
+    }
+
+    override fun setIntegrationIdentifier(identifier: SetgreetIntegrationIdentifier, id: String?) {
+      Setgreet.setIntegrationIdentifier(identifier, id)
     }
 
     override fun trackEvent(eventName: String, properties: Map<String, Any>?) {
@@ -415,6 +420,10 @@ class RNSetgreetModule(reactContext: ReactApplicationContext) :
   /** Inline and callable before [initialize]: see RNSetgreetSdkCalls. */
   override fun setLocale(locale: String?) {
     sdkCalls.setLocale(locale)
+  }
+
+  override fun setIntegrationIdentifier(identifier: String, value: String?) {
+    sdkCalls.setIntegrationIdentifier(identifier, value)
   }
 
   override fun trackEvent(eventName: String, properties: ReadableMap?) {

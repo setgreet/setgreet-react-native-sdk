@@ -142,6 +142,36 @@ export const setLocale = (locale: string | null): void => {
   RNSetgreet.setLocale(locale ?? null);
 };
 
+/** Which tool's id `setIntegrationIdentifier` sets. */
+export type SetgreetIntegrationIdentifier =
+  | 'firebaseAppInstanceId'
+  | 'posthogDistinctId';
+
+/**
+ * Sets the id another analytics tool gave this device or person, so the
+ * integration of that tool in the Setgreet dashboard can match flow events to
+ * it. The id is sent only while that integration is on for your app.
+ *
+ * PostHog's React Native SDK needs this: Setgreet cannot read its id. The
+ * Firebase id is read automatically when the app uses the native Firebase SDK
+ * (`@react-native-firebase/analytics` does).
+ *
+ * Kept in memory only, so set it at each launch, and again when the id
+ * changes. `resetUser()` clears the PostHog id; the Firebase id belongs to
+ * the app installation and stays. `null` clears either. Can be called before
+ * `initialize`.
+ *
+ * Does nothing when the installed native build predates this method (for
+ * example, an over-the-air JavaScript update running on an older app binary).
+ */
+export const setIntegrationIdentifier = (
+  identifier: SetgreetIntegrationIdentifier,
+  id: string | null
+): void => {
+  if (typeof RNSetgreet.setIntegrationIdentifier !== 'function') return;
+  RNSetgreet.setIntegrationIdentifier(identifier, id ?? null);
+};
+
 export const trackEvent = (
   eventName: string,
   properties?: Record<string, unknown>
